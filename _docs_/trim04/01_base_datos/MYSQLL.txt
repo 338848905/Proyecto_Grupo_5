@@ -1,0 +1,21 @@
+USE inventra;
+
+SHOW TABLES;
+USE inventra;
+SELECT id, nombre, usuario, correo, id_rol, estado FROM usuarios;
+
+USE inventra;
+UPDATE usuarios
+SET contrasena = '$2a$10$TPA9FXkkNxjAt6u.XwE2ruj5GfwTHSpYL6nunCuf1GevEIGAbpI5G'
+WHERE usuario = 'admin';
+USE inventra;
+SHOW TABLES;
+DESCRIBE proveedores;
+USE inventra;
+
+INSERT INTO proveedores (nombre, telefono, correo, direccion) VALUES
+('TechMayorista S.A.S.', '3104567890', 'ventas@techmayorista.com', 'Calle 72 # 10-34, Bogota'),
+('Suministros Global LTDA', '3159876543', 'contacto@suministrosglobal.co', 'Carrera 15 # 93-12, Bogota'),
+('Distribuidora Andina', '3201122334', 'pedidos@distandina.com', 'Av. Caracas # 45-20, Bogota');
+
+SELECT * FROM proveedores;

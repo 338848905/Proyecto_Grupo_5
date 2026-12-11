@@ -1,0 +1,101 @@
+USE inventra;
+
+-- Administrador: todos los permisos
+INSERT IGNORE INTO role_permission (role_id, permission_id)
+SELECT r.id, p.id
+FROM roles r
+CROSS JOIN permissions p
+WHERE r.name = 'Administrador';
+
+-- Vendedor
+INSERT IGNORE INTO role_permission (role_id, permission_id)
+SELECT r.id, p.id
+FROM roles r
+JOIN permissions p
+ON p.name IN (
+    'consultar_productos',
+    'gestionar_ventas'
+)
+WHERE r.name = 'Vendedor';
+
+-- Almacenista
+INSERT IGNORE INTO role_permission (role_id, permission_id)
+SELECT r.id, p.id
+FROM roles r
+JOIN permissions p
+ON p.name IN (
+    'consultar_productos',
+    'gestionar_compras',
+    'gestionar_inventario'
+)
+WHERE r.name = 'Almacenista';
+SELECT
+    r.name AS Rol,
+    p.name AS Permiso
+FROM role_permission rp
+INNER JOIN roles r ON rp.role_id = r.id
+INNER JOIN permissions p ON rp.permission_id = p.id
+ORDER BY r.name, p.name;
+USE inventra;
+
+SELECT
+    u.nombre AS Usuario,
+    r.name AS Rol,
+    p.name AS Permiso
+FROM usuarios u
+INNER JOIN roles r
+    ON u.id_rol = r.id
+INNER JOIN role_permission rp
+    ON r.id = rp.role_id
+INNER JOIN permissions p
+    ON rp.permission_id = p.id
+ORDER BY u.nombre, p.name;
+SELECT * FROM usuarios;
+USE inventra;
+
+INSERT INTO usuarios
+(nombre, usuario, correo, contrasena, id_rol, estado)
+VALUES
+(
+    'Administrador General',
+    'admin',
+    'admin@inventra.com',
+    'Admin123',
+    (SELECT id FROM roles WHERE name = 'Administrador'),
+    1
+),
+(
+    'Vendedor Prueba',
+    'vendedor',
+    'vendedor@inventra.com',
+    'Vendedor123',
+    (SELECT id FROM roles WHERE name = 'Vendedor'),
+    1
+),
+(
+    'Almacenista Prueba',
+    'almacenista',
+    'almacenista@inventra.com',
+    'Almacen123',
+    (SELECT id FROM roles WHERE name = 'Almacenista'),
+    1
+);
+SELECT
+    u.id,
+    u.nombre,
+    u.usuario,
+    u.correo,
+    r.name AS rol
+FROM usuarios u
+INNER JOIN roles r ON u.id_rol = r.id;
+USE inventra;
+
+SELECT
+    u.usuario,
+    r.name AS rol,
+    p.name AS permiso
+FROM usuarios u
+INNER JOIN roles r ON u.id_rol = r.id
+INNER JOIN role_permission rp ON r.id = rp.role_id
+INNER JOIN permissions p ON rp.permission_id = p.id
+ORDER BY u.usuario, p.name;
